@@ -50,14 +50,34 @@ PyTorch와 Paddle이 한 런타임에서 충돌해서 **05_04A(YOLO)와 04B(Padd
 
 한계: 테스트 영상의 번호가 직원 차 2종뿐이라 표본이 작아요. 타이어는 라벨 데이터가 없어 빠졌어요.
 
+## 폴더 구성
+
+| 폴더 | 내용 |
+|---|---|
+| `notebooks/` | Colab 노트북 (실행 결과 포함) |
+| `models/obstacle/obstacle_best.pt` | 적재물(박스·콘) 탐지 모델, YOLO26s 미세조정 |
+| `models/ocr/rec_korean_v5_ft_infer/` | 번호판 OCR 모델 (PaddleOCR 추론용: inference.json·yml·pdiparams) |
+| `configs/registered.csv` | 장애인 차량 등록 명단 (`차량번호`, `비고`). 비어 있으면 확정된 차는 모두 무표지주차 |
+| `results/events_raw.csv` | 04B 판단 결과 (테스트 영상 포함 11건) — DB가 읽는 파일 |
+| `results/events.csv` | 시연 영상만 뽑은 결과 (지금은 비어 있음) |
+| `results/demo_video/` | 경고음 시연 영상 |
+
+차량 탐지 모델(`yolo26s.pt`)은 Ultralytics가 실행할 때 자동으로 내려받아요.
+노트북은 드라이브 `bigbrain_work/` 경로를 기준으로 돌아가요. 레포의 `models/`·`configs/`를 같은 이름으로 드라이브에 두면 돼요.
+
+## DB 연동
+
+`results/events_raw.csv`(또는 `events.csv`)를 DB 레포의 `scripts/load_ai_events.py`가 읽어서 `violation` 테이블에 넣어요.
+칸 번호 → 주차장 대응은 DB 레포 `data/manual/camera_zone_map.csv`에 있어요. 자세한 건 DB 레포 `docs/AI_EVENTS.md`.
+
 ## 설정 파일 (드라이브 `bigbrain_work/configs/`)
 
 - `zones.json`: 영상별 주차칸 다각형 (0~1 비율 좌표). 없으면 화면 전체를 한 칸으로 봐요.
-- `registered.csv`: 장애인 차량 등록 명단 (`차량번호` 열 하나).
+- `registered.csv`: 장애인 차량 등록 명단 (`차량번호` 열).
 
 ## 올리지 않는 것
 
-원본 파일은 용량이 커서 드라이브에만 두고 아래는 **올리지 않아요** (`.gitignore`에 막아 둠).
+용량이 커서 드라이브에만 둬요 (`.gitignore`에 막아 둠).
 
-- 데이터셋, 번호판 표(`plates_*.csv`, 평가 결과), 크롭 사진, 영상
-- 학습된 모델 가중치 (`obstacle_best.pt`, OCR 모델)
+- 학습 데이터셋(지아이랩 번호판·박스·콘 이미지), 원본 CCTV 영상
+- 번호판 크롭 사진 폴더, 학습 중간 결과(`runs/`)
