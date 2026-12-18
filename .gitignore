@@ -221,3 +221,32 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- 프로젝트: 개인정보·회사 데이터·모델 가중치는 올리지 않음 ----
+# 데이터·결과 폴더 (드라이브 bigbrain_work/ 에만 둠)
+data/
+datasets/
+cache/
+models/
+runs/
+pipeline/
+labeling/
+reports/
+# 모델 가중치
+*.pt
+*.pth
+*.onnx
+*.pdparams
+*.pdiparams
+*.pdmodel
+*.pdopt
+# 번호판이 들어가는 표·영상·사진
+*.csv
+*.mp4
+*.avi
+*.mov
+*.jpg
+*.jpeg
+*.png
+*.zip
+*.tar
