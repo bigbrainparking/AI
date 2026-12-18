@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- 프로젝트: 용량 큰 원본은 드라이브 bigbrain_work/ 에만 둠 ----
+data/
+datasets/
+cache/
+runs/
+labeling/crops/
+pipeline/crops/
+*.zip
+*.tar
