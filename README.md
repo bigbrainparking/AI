@@ -35,9 +35,10 @@ CCTV 영상 ─▶ 차량 탐지(YOLO26s, ByteTrack) ─▶ 주차칸 안에 3�
 | `05_04A_적재물학습_탐지` | 적재물 모델 학습(박스·콘) + 테스트 영상 차량·적재물 탐지, 번호판 크롭 저장. 학습된 모델이 있으면 학습은 자동으로 건너뜀 | GPU (PyTorch) |
 | `04C_정답검수` | 크롭 사진 보면서 번호 정답 입력하는 검수 화면 | CPU |
 | `04B_전체연결_판단평가` | OCR → 투표 확정 → 위반 판단 → 평가 → events.csv/SQL → 경고음 시연 영상 | GPU (Paddle) |
+| `06_DB연동_내보내기` | DB용 결과(`events_db.csv`: 종료 시각·신뢰도·카메라·증거 경로) + 증거 사진·영상 묶음(`media_ai.zip`) | CPU |
 
 PyTorch와 Paddle이 한 런타임에서 충돌해서 **05_04A(YOLO)와 04B(Paddle)는 런타임을 따로** 써요.
-실행 순서: `05_04A` → (`04C` 검수) → `04B`.
+실행 순서: `05_04A` → (`04C` 검수) → `04B` → `06`.
 
 ## 결과 (2026-12-17)
 
@@ -67,7 +68,9 @@ PyTorch와 Paddle이 한 런타임에서 충돌해서 **05_04A(YOLO)와 04B(Padd
 
 ## DB 연동
 
-`results/events_raw.csv`(또는 `events.csv`)를 DB 레포의 `scripts/load_ai_events.py`가 읽어서 `violation` 테이블에 넣어요.
+`06_DB연동_내보내기`가 만든 `events_db.csv`(예전에는 `results/events_raw.csv`)를 DB 레포의 `scripts/load_ai_events.py`가 읽어서 `violation` 테이블에 넣어요.
+증거 사진·영상(`media_ai.zip`)은 서버 `/opt/parking-media/`에 풀고, DB `image_path`·`video_path`에는 그 아래 경로(`ai/20261224/…jpg`)가 들어가요.
+서버에 넣는 명령은 06 노트북 5번에 있어요.
 칸 번호 → 주차장 대응은 DB 레포 `data/manual/camera_zone_map.csv`에 있어요. 자세한 건 DB 레포 `docs/AI_EVENTS.md`.
 
 ## 설정 파일 (드라이브 `bigbrain_work/configs/`)
